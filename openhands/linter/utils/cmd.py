@@ -1,5 +1,6 @@
 import os
 import subprocess
+from security import safe_command
 
 
 def run_cmd(cmd: str, cwd: str | None = None) -> str | None:
@@ -8,8 +9,7 @@ def run_cmd(cmd: str, cwd: str | None = None) -> str | None:
     If the command succeeds, return None. If the command fails, return the stdout.
     """
 
-    process = subprocess.Popen(
-        cmd.split(),
+    process = safe_command.run(subprocess.Popen, cmd.split(),
         cwd=cwd,
         stdout=subprocess.PIPE,
         stderr=subprocess.STDOUT,
@@ -25,8 +25,7 @@ def run_cmd(cmd: str, cwd: str | None = None) -> str | None:
 def check_tool_installed(tool_name: str) -> bool:
     """Check if a tool is installed."""
     try:
-        subprocess.run(
-            [tool_name, '--version'],
+        safe_command.run(subprocess.run, [tool_name, '--version'],
             check=True,
             cwd=os.getcwd(),
             stdout=subprocess.PIPE,
