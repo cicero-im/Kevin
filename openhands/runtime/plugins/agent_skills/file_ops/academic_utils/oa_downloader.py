@@ -1,8 +1,8 @@
-import requests
 
 from openhands.runtime.plugins.agent_skills.file_ops.academic_utils.utils import (
     download_pdf_from_url,
 )
+from security import safe_requests
 
 headers = {
     'Accept': '*/*',
@@ -27,7 +27,7 @@ def download_oa_papers(query: str):
         query: str, the query to search for
     """
     url = f'https://api.openalex.org/works?search={query}&per-page=99&page=1&sort=relevance_score:desc'
-    response = requests.get(url, headers=headers)
+    response = safe_requests.get(url, headers=headers)
 
     rj = response.json()
 

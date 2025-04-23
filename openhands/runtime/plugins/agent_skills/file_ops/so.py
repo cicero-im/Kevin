@@ -1,5 +1,5 @@
-import requests
 from bs4 import BeautifulSoup
+from security import safe_requests
 
 
 class StackOverflowAPI:
@@ -22,7 +22,7 @@ class StackOverflowAPI:
             'pagesize': pagesize,
         }
 
-        response = requests.get(endpoint, params=params)
+        response = safe_requests.get(endpoint, params=params)
         return response.json()
 
     def get_answers(self, question_id):
@@ -36,7 +36,7 @@ class StackOverflowAPI:
             'site': self.site,
         }
 
-        response = requests.get(endpoint, params=params)
+        response = safe_requests.get(endpoint, params=params)
         return response.json()
 
     def get_top_answer(self, question_id):
@@ -64,7 +64,7 @@ class StackOverflowAPI:
             'filter': 'withbody',  # Ensures the body is included in the response
         }
 
-        response = requests.get(api_url, params=params)
+        response = safe_requests.get(api_url, params=params)
         data = response.json()
 
         if 'items' in data and data['items']:
