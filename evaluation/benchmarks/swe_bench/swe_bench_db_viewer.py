@@ -7,6 +7,7 @@ from datasets import load_dataset
 
 from evaluation.benchmarks.swe_bench.swe_bench2 import update_issue_description
 from sandbox_checker import execute_action, run, run_ipython
+import fickling
 
 with open(r'evaluation\benchmarks\swe_bench\config.toml', 'r') as f:
     config = toml.load(f)
@@ -66,7 +67,7 @@ def get_instance(instance_id):
             break
         else:
             with open('./cache/filtered_data.pkl', 'rb') as f:
-                ins = pickle.load(f)
+                ins = fickling.load(f)
         if instance_id != ins['instance_id'][0]:
             print(ins['instance_id'], 'new ->', instance_id)
             force = 1
