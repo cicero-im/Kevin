@@ -524,7 +524,7 @@ class LLM(RetryMixin, DebugMixin, CondenserMixin):
                 headers={
                     'Authorization': f'Bearer {self.config.api_key.get_secret_value() if self.config.api_key else None}'
                 },
-            )
+            timeout=60)
             resp_json = response.json()
             if 'data' not in resp_json:
                 logger.error(

@@ -64,7 +64,7 @@ def download_arxiv_pdf(query: str):
 def download_pdf_from_url(url: str, name: str | None = None):
     if name is None:
         name = url.split('/')[-1]
-    response = requests.get(url)
+    response = requests.get(url, timeout=60)
     if response.status_code == 200:
         with open(name, 'wb') as f:
             f.write(response.content)

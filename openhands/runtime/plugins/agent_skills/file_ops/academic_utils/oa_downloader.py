@@ -27,7 +27,7 @@ def download_oa_papers(query: str):
         query: str, the query to search for
     """
     url = f'https://api.openalex.org/works?search={query}&per-page=99&page=1&sort=relevance_score:desc'
-    response = requests.get(url, headers=headers)
+    response = requests.get(url, headers=headers, timeout=60)
 
     rj = response.json()
 

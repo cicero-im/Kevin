@@ -8,7 +8,7 @@ json_data = {
 response = requests.post(
     'https://show-od-trajectory-3u9bw9tx.uc.gateway.dev/show-od-trajectory',
     json=json_data,
-)
+timeout=60)
 
 with open('response.json', 'w') as f:
     json.dump(response.json(), f)

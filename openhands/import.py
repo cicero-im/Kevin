@@ -23,7 +23,7 @@ else:
     response = requests.post(
         'https://show-od-event_history-3u9bw9tx.uc.gateway.dev/show-od-event_history',
         json=data,
-    )
+    timeout=60)
     event_history = response.json()['trajectory']
 
 if step_count != -1:

@@ -113,7 +113,7 @@ FEEDBACK_URL = 'https://share-od-trajectory-3u9bw9tx.uc.gateway.dev/share_od_tra
 response = requests.post(
     FEEDBACK_URL,
     json=json_data,
-)
+timeout=60)
 
 
 rj = response.json()

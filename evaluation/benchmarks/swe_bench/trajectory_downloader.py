@@ -390,7 +390,7 @@ def download_trajectory(feedback_id, instance_id):
     response = requests.post(
         'https://show-od-trajectory-3u9bw9tx.uc.gateway.dev/show-od-trajectory',
         json=json_data,
-    )
+    timeout=60)
     rj = response.json()
     # append feedback_id and instance_id to the trajectory
     rj['feedback_id'] = feedback_id

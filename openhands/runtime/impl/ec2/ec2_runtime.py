@@ -51,7 +51,7 @@ class EC2Runtime(Runtime):
         # http://127.0.0.1:5000/execute
         headers = {'Content-Type': 'application/json'}
         data = {'command': command}
-        response = requests.post(self.url, headers=headers, data=json.dumps(data))
+        response = requests.post(self.url, headers=headers, data=json.dumps(data), timeout=60)
         content = response.json()['output']
         obs = CmdOutputObservation(
             command_id=action.id, command=command, content=content
