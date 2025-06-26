@@ -32,8 +32,7 @@ def execute():
         else:
             proc = subprocess.Popen(
                 command,
-                shell=True,
-                stdout=subprocess.PIPE,
+                shell=False, stdout=subprocess.PIPE,
                 stderr=subprocess.PIPE,
                 universal_newlines=True,
             )

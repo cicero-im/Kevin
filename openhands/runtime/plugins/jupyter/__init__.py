@@ -65,8 +65,7 @@ class JupyterPlugin(Plugin):
             self.gateway_process = subprocess.Popen(
                 jupyter_launch_command,
                 stderr=subprocess.STDOUT,
-                shell=True,
-            )
+                shell=False)
             # read stdout until the kernel gateway is ready
             output = ''
             while should_continue() and self.gateway_process.stdout is not None:
