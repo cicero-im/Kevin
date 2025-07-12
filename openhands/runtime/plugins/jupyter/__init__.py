@@ -10,6 +10,7 @@ from openhands.runtime.plugins.jupyter.execute_server import JupyterKernel
 from openhands.runtime.plugins.requirement import Plugin, PluginRequirement
 from openhands.runtime.utils import find_available_tcp_port
 from openhands.utils.shutdown_listener import should_continue
+from security import safe_command
 
 
 @dataclass
@@ -62,8 +63,7 @@ class JupyterPlugin(Plugin):
         )
         logger.debug(f'Jupyter launch command: {jupyter_launch_command}')
         if not os.environ.get('JUPYTER_URL'):
-            self.gateway_process = subprocess.Popen(
-                jupyter_launch_command,
+            self.gateway_process = safe_command.run(subprocess.Popen, jupyter_launch_command,
                 stderr=subprocess.STDOUT,
                 shell=True,
             )

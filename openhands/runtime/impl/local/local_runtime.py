@@ -40,6 +40,7 @@ from openhands.runtime.utils import find_available_tcp_port
 from openhands.runtime.utils.command import get_action_execution_server_startup_command
 from openhands.utils.async_utils import call_sync_from_async
 from openhands.utils.tenacity_stop import stop_if_should_exit
+from security import safe_command
 
 
 def check_dependencies(code_repo_path: str, poetry_venvs_path: str):
@@ -224,8 +225,7 @@ class LocalRuntime(ActionExecutionClient):
 
         if os.environ.get('SKIP_DEPENDENCY_CHECK') != '1':
             check_dependencies(code_repo_path, poetry_venvs_path)
-        self.server_process = subprocess.Popen(
-            cmd,
+        self.server_process = safe_command.run(subprocess.Popen, cmd,
             stdout=subprocess.PIPE,
             stderr=subprocess.STDOUT,
             universal_newlines=True,

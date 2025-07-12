@@ -1,6 +1,7 @@
 #! /usr/bin/env python3
 
 import subprocess
+from security import safe_command
 
 try:
     import flask
@@ -30,8 +31,7 @@ def execute():
                 output = f'Use non interactive command to edit files'
                 break
         else:
-            proc = subprocess.Popen(
-                command,
+            proc = safe_command.run(subprocess.Popen, command,
                 shell=True,
                 stdout=subprocess.PIPE,
                 stderr=subprocess.PIPE,
