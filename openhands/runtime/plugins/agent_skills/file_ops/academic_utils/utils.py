@@ -2,7 +2,6 @@ import os
 import re
 
 import arxiv
-import requests
 from fuzzywuzzy import fuzz
 from scholarly import scholarly
 from selenium.webdriver.common.by import By
@@ -11,6 +10,7 @@ from selenium.webdriver.support.ui import WebDriverWait
 from semanticscholar import SemanticScholar
 
 from openhands.sel.selenium_tester import driver
+from security import safe_requests
 
 
 def clean_filename(filename: str):
@@ -64,7 +64,7 @@ def download_arxiv_pdf(query: str):
 def download_pdf_from_url(url: str, name: str | None = None):
     if name is None:
         name = url.split('/')[-1]
-    response = requests.get(url)
+    response = safe_requests.get(url)
     if response.status_code == 200:
         with open(name, 'wb') as f:
             f.write(response.content)

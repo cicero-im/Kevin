@@ -1,4 +1,4 @@
-import requests
+from security import safe_requests
 
 
 def download_academia_pdf(query: str):
@@ -41,7 +41,7 @@ def download_academia_pdf(query: str):
         'user_language': 'en',
     }
     try:
-        response = requests.get('https://www.academia.edu/v0/search/integrated_search', params=params, headers=headers)
+        response = safe_requests.get('https://www.academia.edu/v0/search/integrated_search', params=params, headers=headers)
         rj = response.json()
         works = rj['works']
         if len(works) == 0:
@@ -55,7 +55,7 @@ def download_academia_pdf(query: str):
         url = attachment['bulkDownloadUrl']
         name = attachment['bulkDownloadFileName']
         with open(name, 'wb') as f:
-            f.write(requests.get(url).content)
+            f.write(safe_requests.get(url).content)
         print(f"Downloaded {name} from academia.edu")
     except Exception as e:
         print(f"Error occured: {e}")
